@@ -1,0 +1,56 @@
+{
+ "actors": [
+  "Manager",
+  "User"
+ ],
+ "use_cases": [
+  {
+   "name": "Send Monthly Report",
+   "actor": "Manager",
+   "src": [
+    "R1"
+   ]
+  },
+  {
+   "name": "Reset Password",
+   "actor": "User",
+   "src": [
+    "R2"
+   ]
+  }
+ ],
+ "classes": [
+  {
+   "name": "Manager",
+   "kind": "class",
+   "attributes": [],
+   "methods": [],
+   "src": [
+    "R1"
+   ]
+  },
+  {
+   "name": "User",
+   "kind": "class",
+   "attributes": [
+    "identity",
+    "password"
+   ],
+   "methods": [
+    {
+     "name": "resetPassword",
+     "use_case": "Reset Password"
+    }
+   ],
+   "src": [
+    "R2"
+   ]
+  }
+ ],
+ "relations": [],
+ "python": "\"\"\"Code skeleton generated from the shared model of PIPE/input.\nEvery class and method records the requirement(s) it traces to.\"\"\"\nfrom __future__ import annotations\n\nimport dataclasses as _dc\nimport enum as _enum\nimport typing as _t\n\n\n@_dc.dataclass\nclass Manager:\n    \"\"\"Source: R1\"\"\"\n    pass\n\n\n@_dc.dataclass\nclass User:\n    \"\"\"Source: R2\"\"\"\n    identity: _t.Optional[str] = None\n    password: _t.Optional[str] = None\n\n    def resetPassword(self) -> None:\n        \"\"\"Realizes UC2 \"Reset Password\" (R2).\"\"\"\n        raise NotImplementedError\n",
+ "java": {
+  "Manager.java": "/** Generated from shared model PIPE/input. Source: R1 */\npublic class Manager {\n}\n",
+  "User.java": "/** Generated from shared model PIPE/input. Source: R2 */\npublic class User {\n    private java.lang.String identity;\n    private java.lang.String password;\n\n    /** Realizes UC2 \"Reset Password\" (R2). */\n    public void resetPassword() {\n        throw new UnsupportedOperationException();\n    }\n}\n"
+ }
+}

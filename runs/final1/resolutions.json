@@ -1,0 +1,25 @@
+{
+ "schema_version": "1.0",
+ "run_id": "final1",
+ "generated_by": "S2",
+ "created_at": "2026-12-10T17:20:15+00:00",
+ "items": [
+  {
+   "resolution_id": "RES-0001",
+   "issue_id": "ISS-0001",
+   "requirement_id": "REQ-0001@v1",
+   "resolution_type": "add_detail",
+   "proposed_text": "The system shall allow users to reset their password. How the user's identity is verified before a password reset shall be specified (TBD, see CQ-0001).",
+   "rationale": "Specify how the user's identity is verified before a password reset for \"reset their password\".",
+   "method": "template",
+   "status": "proposed",
+   "approved_by": null,
+   "clarification_question_id": "CQ-0001",
+   "confidence": null,
+   "edit": {
+    "op": "append",
+    "text": "How the user's identity is verified before a password reset shall be specified (TBD, see CQ-0001)."
+   }
+  }
+ ]
+}

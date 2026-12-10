@@ -1,0 +1,10 @@
+[
+ {
+  "req_id": "REQ-0001@v1",
+  "text": "The system shall allow users to reset their password."
+ },
+ {
+  "req_id": "REQ-0002@v1",
+  "text": "The system shall send the monthly report to the manager after it is approved."
+ }
+]

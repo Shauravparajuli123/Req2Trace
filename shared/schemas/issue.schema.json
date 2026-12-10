@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "issue.schema.json",
+  "title": "Issue (issues.json item, guide D.4 + D.5)",
+  "description": "issue_type and category use the shared taxonomy D.5; the component's own label is kept in source_type. category and quality_attribute are added by S2. status and extensions were added from M1's proposed contract.",
+  "type": "object",
+  "required": ["issue_id", "requirement_ids", "issue_type", "source_type", "evidence", "explanation", "detected_by", "status"],
+  "properties": {
+    "issue_id": {"type": "string", "pattern": "^ISS-\\d{4}$"},
+    "requirement_ids": {"type": "array", "minItems": 1, "uniqueItems": true,
+                        "items": {"type": "string", "pattern": "^REQ-\\d{4}(\\.[a-z])?@v\\d+$"}},
+    "issue_type": {"$ref": "#/$defs/category"},
+    "source_type": {"type": "string", "minLength": 1},
+    "category": {"anyOf": [{"$ref": "#/$defs/category"}, {"type": "null"}]},
+    "quality_attribute": {"enum": ["Usability", "Performance", "Security", "Operational", "Reliability", "Maintainability", "Legal", null]},
+    "quality_attribute_source": {"enum": ["classification", "keyword_rule", null]},
+    "severity": {"enum": ["low", "medium", "high", null]},
+    "evidence": {"type": "array", "items": {"$ref": "evidence.schema.json"}},
+    "explanation": {"type": "string", "minLength": 1},
+    "detected_by": {"type": "string", "minLength": 1},
+    "method": {"type": ["string", "null"]},
+    "status": {"enum": ["proposed", "confirmed", "rejected", "resolved"]},
+    "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "clarification_question_ids": {"type": "array", "items": {"type": "string", "pattern": "^CQ-\\d{4}$"}},
+    "extensions": {"type": "object"}
+  },
+  "allOf": [
+    {"if": {"properties": {"issue_type": {"enum": ["overlap", "conflict"]}}},
+     "then": {"properties": {"requirement_ids": {"minItems": 2}}}}
+  ],
+  "$defs": {
+    "category": {"enum": ["ambiguity", "missing_information", "inconsistency", "overlap", "conflict", "untestable", "compound", "other"]}
+  },
+  "additionalProperties": true
+}

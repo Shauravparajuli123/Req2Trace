@@ -1,0 +1,36 @@
+COMMAND: python -m unittest -v test_missing_information_detector.py
+EXIT CODE: 0
+test_demo_report_has_recipient (test_missing_information_detector.MissingInformationDetectorTests.test_demo_report_has_recipient) ... ok
+test_evidence_exact_substring (test_missing_information_detector.MissingInformationDetectorTests.test_evidence_exact_substring) ... ok
+test_notification_with_explicit_details (test_missing_information_detector.MissingInformationDetectorTests.test_notification_with_explicit_details) ... ok
+test_notification_with_missing_details (test_missing_information_detector.MissingInformationDetectorTests.test_notification_with_missing_details) ... ok
+test_password_reset_missing_verification (test_missing_information_detector.MissingInformationDetectorTests.test_password_reset_missing_verification) ... ok
+test_password_reset_with_verification (test_missing_information_detector.MissingInformationDetectorTests.test_password_reset_with_verification) ... ok
+test_preserve_version (test_missing_information_detector.MissingInformationDetectorTests.test_preserve_version) ... ok
+test_report_missing_recipient (test_missing_information_detector.MissingInformationDetectorTests.test_report_missing_recipient) ... ok
+test_txt_loader (test_missing_information_detector.MissingInformationDetectorTests.test_txt_loader) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK
+
+
+COMMAND: python missing_information_detector.py --input requirements_demo.txt --output results/missing_information_issues.json
+EXIT CODE: 0
+Requirements checked: 5
+Potential missing-information issues: 4
+ISS-0001 | REQ-0001@v1 | PASSWORD_RESET_VERIFICATION
+  Evidence: 'reset their password'
+  Question: How should the system verify the user's identity before resetting a password (for example, a reset link or MFA)?
+ISS-0002 | REQ-0003@v1 | NOTIFICATION_TRIGGER
+  Evidence: 'notify'
+  Question: When should the system send this notification or alert?
+ISS-0003 | REQ-0003@v1 | NOTIFICATION_CHANNEL
+  Evidence: 'notify'
+  Question: Should the notification be delivered by email, SMS, in-app message, or another channel?
+ISS-0004 | REQ-0005@v1 | REPORT_RECIPIENT
+  Evidence: 'send a monthly report'
+  Question: Who should receive the report?
+JSON report: results/missing_information_issues.json
+NOTE: Rule-based suggestions require human validation; no ML model was run.

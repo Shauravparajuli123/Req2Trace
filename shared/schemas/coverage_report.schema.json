@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "coverage_report.schema.json",
+  "title": "Coverage and consistency result (coverage_report.json / artifact_evaluation.json item, guide D.16)",
+  "type": "object",
+  "required": ["requirements_total", "requirements_covered", "uncovered_requirements", "artifacts_total", "unsupported_artifacts"],
+  "properties": {
+    "requirements_total": {"type": "integer", "minimum": 0},
+    "requirements_covered": {"type": "integer", "minimum": 0},
+    "uncovered_requirements": {"type": "array", "items": {"type": "string"}},
+    "artifacts_total": {"type": "integer", "minimum": 0},
+    "unsupported_artifacts": {"type": "array", "items": {"type": "object", "required": ["artifact_id", "reason"],
+      "properties": {"artifact_id": {"type": "string"}, "reason": {"type": "string"}}}},
+    "coverage": {"type": "object", "additionalProperties": {"type": ["number", "null"], "minimum": 0, "maximum": 1}},
+    "consistency_checks": {"type": "array", "items": {"type": "object", "required": ["check", "passed"],
+      "properties": {"check": {"type": "string"}, "passed": {"type": "boolean"}, "detail": {"type": ["string", "null"]}}}},
+    "extensions": {"type": "object"}
+  },
+  "additionalProperties": true
+}

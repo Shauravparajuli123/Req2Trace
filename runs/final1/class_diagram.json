@@ -1,0 +1,64 @@
+{
+ "schema_version": "1.0",
+ "run_id": "final1",
+ "generated_by": "S4",
+ "created_at": "2026-12-10T17:20:16+00:00",
+ "items": [
+  {
+   "classes": [
+    {
+     "class_id": "CLS-Manager",
+     "name": "Manager",
+     "attributes": [],
+     "methods": [],
+     "derived_from": [
+      "REQ-0002@v1"
+     ],
+     "extensions": {
+      "s4_id": "C1",
+      "kind": "class"
+     }
+    },
+    {
+     "class_id": "CLS-User",
+     "name": "User",
+     "attributes": [
+      {
+       "name": "identity",
+       "type": "String"
+      },
+      {
+       "name": "password",
+       "type": "String"
+      }
+     ],
+     "methods": [
+      {
+       "name": "resetPassword",
+       "params": [],
+       "returns": "None"
+      }
+     ],
+     "derived_from": [
+      "UC-02",
+      "REQ-0001@v2"
+     ],
+     "extensions": {
+      "s4_id": "C2",
+      "kind": "class"
+     }
+    }
+   ],
+   "relations": [],
+   "diagram_ref": "artifacts/diagrams/classes.puml"
+  }
+ ],
+ "diagnostics": [
+  {
+   "component": "S4",
+   "status": "warning",
+   "message": "shared model replayed from the real Qwen run demo1 (user's laptop); code, diagrams and checks regenerated with req2code's own functions",
+   "requirement_id": null
+  }
+ ]
+}

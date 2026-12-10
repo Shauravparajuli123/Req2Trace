@@ -1,0 +1,12 @@
+@startuml
+left to right direction
+skinparam shadowing false
+actor "Manager" as A1
+actor "User" as A2
+rectangle "input" {
+  usecase "Send Monthly Report" as UC1
+  usecase "Reset Password" as UC2
+}
+A1 --> UC1
+A2 --> UC2
+@enduml

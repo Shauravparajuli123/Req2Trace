@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "refined_requirement.schema.json",
+  "title": "Refined requirement version (refined_requirements.json item, guide D.9)",
+  "type": "object",
+  "required": [
+    "requirement_id",
+    "version",
+    "previous_version",
+    "text",
+    "applied_resolution_ids",
+    "change_reason",
+    "status"
+  ],
+  "properties": {
+    "requirement_id": {
+      "type": "string",
+      "pattern": "^REQ-\\d{4}(\\.[a-z])?$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "previous_version": {
+      "type": "string",
+      "pattern": "^REQ-\\d{4}(\\.[a-z])?@v\\d+$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 3
+    },
+    "applied_resolution_ids": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "string",
+        "pattern": "^RES-\\d{4}$"
+      }
+    },
+    "change_reason": {
+      "enum": [
+        "refinement",
+        "clarification",
+        "change_request"
+      ]
+    },
+    "classification_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "active",
+        "superseded"
+      ]
+    }
+  },
+  "additionalProperties": true,
+  "description": "A refinement (change_reason refinement or clarification) needs at least one applied resolution; a change_request version (D.14, written by shared/change.py) has none.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "change_reason": {
+            "enum": [
+              "refinement",
+              "clarification"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "applied_resolution_ids": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

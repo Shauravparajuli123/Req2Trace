@@ -1,0 +1,94 @@
+{
+ "case": "PIPE/input",
+ "actors": [
+  {
+   "id": "A1",
+   "name": "Manager",
+   "src": [
+    "R1"
+   ]
+  },
+  {
+   "id": "A2",
+   "name": "User",
+   "src": [
+    "R2"
+   ]
+  }
+ ],
+ "use_cases": [
+  {
+   "id": "UC1",
+   "name": "Send Monthly Report",
+   "actor": "A1",
+   "src": [
+    "R1"
+   ],
+   "includes": [],
+   "extends": [],
+   "tags": []
+  },
+  {
+   "id": "UC2",
+   "name": "Reset Password",
+   "actor": "A2",
+   "src": [
+    "R2"
+   ],
+   "includes": [],
+   "extends": [],
+   "tags": []
+  }
+ ],
+ "classes": [
+  {
+   "id": "C1",
+   "name": "Manager",
+   "kind": "class",
+   "attributes": [],
+   "methods": [],
+   "literals": [],
+   "src": [
+    "R1"
+   ]
+  },
+  {
+   "id": "C2",
+   "name": "User",
+   "kind": "class",
+   "attributes": [
+    {
+     "name": "identity",
+     "type": "String",
+     "src": [
+      "R2"
+     ]
+    },
+    {
+     "name": "password",
+     "type": "String",
+     "src": [
+      "R2"
+     ]
+    }
+   ],
+   "methods": [
+    {
+     "id": "M1",
+     "name": "resetPassword",
+     "realizes": "UC2",
+     "src": [
+      "R2"
+     ]
+    }
+   ],
+   "literals": [],
+   "src": [
+    "R2"
+   ]
+  }
+ ],
+ "relations": [],
+ "assumptions": [],
+ "open_tags": []
+}

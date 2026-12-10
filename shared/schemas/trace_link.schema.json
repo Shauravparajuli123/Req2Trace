@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trace_link.schema.json",
+  "title": "Trace link (trace_links.json item, guide D.10)",
+  "type": "object",
+  "required": ["link_id", "source_id", "target_id", "link_type", "method", "score", "status", "created_by", "created_at"],
+  "properties": {
+    "link_id": {"type": "string", "pattern": "^TL-\\d{5}$"},
+    "source_id": {"type": "string", "minLength": 1},
+    "target_id": {"type": "string", "minLength": 1},
+    "link_type": {"enum": ["has_issue", "has_evidence", "classified_as", "resolved_by", "asks", "refined_to",
+                           "realized_by", "designed_by", "implemented_by", "traces_to", "renamed_to"]},
+    "method": {"enum": ["explicit", "embedding", "rule", "manual"]},
+    "score": {"type": ["number", "null"]},
+    "status": {"enum": ["valid", "candidate", "suspect", "rejected"]},
+    "created_by": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string"},
+    "extensions": {"type": "object"}
+  },
+  "allOf": [{"if": {"properties": {"method": {"const": "embedding"}}}, "then": {"properties": {"score": {"type": "number"}}}}],
+  "additionalProperties": false
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requirement.schema.json",
+  "title": "Requirement (requirements.json item, guide D.3)",
+  "type": "object",
+  "required": ["requirement_id", "version", "text", "status"],
+  "properties": {
+    "requirement_id": {"type": "string", "pattern": "^REQ-\\d{4}(\\.[a-z])?$"},
+    "version": {"type": "integer", "minimum": 1},
+    "source_id": {"type": ["string", "null"]},
+    "source_document": {"type": ["string", "null"]},
+    "text": {"type": "string", "minLength": 3},
+    "status": {"enum": ["active", "changed", "deleted", "superseded"]},
+    "parent_id": {"type": ["string", "null"]},
+    "created_at": {"type": ["string", "null"]}
+  },
+  "additionalProperties": true
+}

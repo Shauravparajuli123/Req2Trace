@@ -1,0 +1,72 @@
+{
+ "schema_version": "1.0",
+ "run_id": "final1",
+ "generated_by": "S4",
+ "created_at": "2026-12-10T17:20:16+00:00",
+ "items": [
+  {
+   "code_id": "CODE-src/model.py",
+   "language": "python",
+   "path": "artifacts/code/model.py",
+   "implements": [
+    "CLS-Manager",
+    "CLS-User"
+   ],
+   "derived_from": [
+    "CLS-Manager",
+    "CLS-User",
+    "REQ-0001@v2",
+    "REQ-0002@v1",
+    "UC-02"
+   ],
+   "checksum": "sha256:8379160a1eb9f8eb708dface8deebbf1875ccf7c1478e5872e6e30cf083aa2b0",
+   "compiles": true,
+   "extensions": {
+    "abs_path": "/home/claude/final/repo/Req2Trace/runs/final1/artifacts/code/model.py"
+   }
+  },
+  {
+   "code_id": "CODE-src/java/Manager.java",
+   "language": "java",
+   "path": "artifacts/code/java/Manager.java",
+   "implements": [
+    "CLS-Manager"
+   ],
+   "derived_from": [
+    "CLS-Manager",
+    "REQ-0002@v1"
+   ],
+   "checksum": "sha256:f518510fe5924b95ceda1d45d570bf6ada17cd380b663736b0b97439d5ae4b1a",
+   "compiles": true,
+   "extensions": {
+    "abs_path": "/home/claude/final/repo/Req2Trace/runs/final1/artifacts/code/java/Manager.java"
+   }
+  },
+  {
+   "code_id": "CODE-src/java/User.java",
+   "language": "java",
+   "path": "artifacts/code/java/User.java",
+   "implements": [
+    "CLS-User"
+   ],
+   "derived_from": [
+    "CLS-User",
+    "REQ-0001@v2",
+    "UC-02"
+   ],
+   "checksum": "sha256:8001310928f16bed17138b96e1d33b2ae5b6e36fafaad11732d5f4ad8b5aa933",
+   "compiles": true,
+   "extensions": {
+    "abs_path": "/home/claude/final/repo/Req2Trace/runs/final1/artifacts/code/java/User.java"
+   }
+  }
+ ],
+ "diagnostics": [
+  {
+   "component": "S4",
+   "status": "warning",
+   "message": "shared model replayed from the real Qwen run demo1 (user's laptop); code, diagrams and checks regenerated with req2code's own functions",
+   "requirement_id": null
+  }
+ ]
+}

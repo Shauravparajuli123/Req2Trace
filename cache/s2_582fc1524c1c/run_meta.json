@@ -1,0 +1,22 @@
+{
+ "component": "S2",
+ "method": "EVIDENT-RC",
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "backend": "hf",
+ "quant": "none",
+ "prompt": "v4",
+ "prompt_hash": "443b9c01876d",
+ "n": 5,
+ "k": 8,
+ "temperature": 0.7,
+ "tau": 0.6,
+ "seed": 42,
+ "decoding": "constrained",
+ "pool": "all PROMISE (625)",
+ "device": "mps",
+ "python": "3.13.18",
+ "torch": "2.15.0",
+ "load_s": 18.1,
+ "gen_s": 29.1,
+ "items": 2
+}

@@ -1,0 +1,10 @@
+[
+ {
+  "ref": "REQ-0002@v1",
+  "text": "The system shall send the monthly report to the manager after it is approved."
+ },
+ {
+  "ref": "REQ-0001@v2",
+  "text": "The system shall allow users to reset their password. How the user's identity is verified before a password reset shall be specified (TBD, see CQ-0001)."
+ }
+]

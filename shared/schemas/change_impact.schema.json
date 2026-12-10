@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "change_impact.schema.json",
+  "title": "Change-impact result (change_impact.json item, guide D.15)",
+  "type": "object",
+  "required": ["change_id", "impacted", "links_marked_suspect"],
+  "properties": {
+    "change_id": {"type": "string", "pattern": "^CHG-\\d{4}$"},
+    "impacted": {"type": "array", "items": {
+      "type": "object", "required": ["artifact_id", "artifact_type", "path", "impact", "reason", "score"],
+      "properties": {
+        "artifact_id": {"type": "string"},
+        "artifact_type": {"enum": ["use_case", "class", "code", "requirement", "issue", "other"]},
+        "path": {"type": "array", "items": {"type": "string"}},
+        "impact": {"enum": ["must_change", "may_require_change", "no_change_expected", "obsolete"]},
+        "reason": {"type": "string"},
+        "score": {"type": ["number", "null"]}
+      },
+      "additionalProperties": false}},
+    "reclassification": {"type": ["object", "null"]},
+    "new_issues": {"type": "array", "items": {"type": "string", "pattern": "^ISS-\\d{4}$"}},
+    "links_marked_suspect": {"type": "array", "items": {"type": "string", "pattern": "^TL-\\d{5}$"}},
+    "extensions": {"type": "object"}
+  },
+  "additionalProperties": false
+}

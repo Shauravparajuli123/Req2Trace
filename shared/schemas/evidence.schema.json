@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence.schema.json",
+  "title": "Evidence quote (embedded in issues and classifications, guide D.4 / D.6)",
+  "type": "object",
+  "required": ["evidence_id", "requirement_id", "quote", "verified"],
+  "properties": {
+    "evidence_id": {"type": "string", "pattern": "^EVD-\\d{4}$"},
+    "requirement_id": {"type": "string", "pattern": "^REQ-\\d{4}(\\.[a-z])?@v\\d+$"},
+    "aspect": {"enum": ["F", "Q"]},
+    "quote": {"type": "string", "minLength": 1},
+    "char_start": {"type": ["integer", "null"], "minimum": 0},
+    "char_end": {"type": ["integer", "null"], "minimum": 0},
+    "verified": {"type": "boolean"}
+  },
+  "additionalProperties": true
+}

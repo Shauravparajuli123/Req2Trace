@@ -1,0 +1,89 @@
+{
+ "schema_version": "1.0",
+ "run_id": "guide-examples",
+ "generated_by": "guide D.10-D.16",
+ "created_at": "2026-11-20T19:30:28+00:00",
+ "items": [
+  {
+   "classes": [
+    {
+     "class_id": "CLS-User",
+     "name": "User",
+     "attributes": [
+      {
+       "name": "email",
+       "type": "str"
+      },
+      {
+       "name": "password_hash",
+       "type": "str"
+      }
+     ],
+     "methods": [],
+     "derived_from": [
+      "UC-03",
+      "REQ-0001@v2"
+     ]
+    },
+    {
+     "class_id": "CLS-AuthenticationService",
+     "name": "AuthenticationService",
+     "attributes": [],
+     "methods": [
+      {
+       "name": "verify_identity",
+       "params": [
+        "user: User",
+        "token: str"
+       ],
+       "returns": "bool"
+      }
+     ],
+     "derived_from": [
+      "UC-03",
+      "REQ-0001@v2"
+     ]
+    },
+    {
+     "class_id": "CLS-PasswordResetService",
+     "name": "PasswordResetService",
+     "attributes": [],
+     "methods": [
+      {
+       "name": "request_reset",
+       "params": [
+        "email: str"
+       ],
+       "returns": "None"
+      },
+      {
+       "name": "reset_password",
+       "params": [
+        "token: str",
+        "new_password: str"
+       ],
+       "returns": "bool"
+      }
+     ],
+     "derived_from": [
+      "UC-03",
+      "REQ-0001@v2"
+     ]
+    }
+   ],
+   "relations": [
+    {
+     "from": "CLS-PasswordResetService",
+     "to": "CLS-AuthenticationService",
+     "type": "dependency"
+    },
+    {
+     "from": "CLS-PasswordResetService",
+     "to": "CLS-User",
+     "type": "association"
+    }
+   ],
+   "diagram_ref": "artifacts/diagrams/classes.puml"
+  }
+ ]
+}

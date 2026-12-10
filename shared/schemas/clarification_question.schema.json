@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "clarification_question.schema.json",
+  "title": "Clarification question (clarification_questions.json item, guide D.8)",
+  "type": "object",
+  "required": ["question_id", "issue_id", "requirement_id", "question", "status"],
+  "properties": {
+    "question_id": {"type": "string", "pattern": "^CQ-\\d{4}$"},
+    "issue_id": {"type": "string", "pattern": "^ISS-\\d{4}$"},
+    "requirement_id": {"type": "string", "pattern": "^REQ-\\d{4}(\\.[a-z])?@v\\d+$"},
+    "question": {"type": "string", "minLength": 5},
+    "target_role": {"type": ["string", "null"]},
+    "answer": {"type": ["string", "null"]},
+    "status": {"enum": ["open", "answered", "dropped"]},
+    "method": {"type": ["string", "null"]}
+  },
+  "additionalProperties": true
+}

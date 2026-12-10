@@ -1,0 +1,18 @@
+{
+ "schema_version": "1.0",
+ "run_id": "s1s2-2026-12-05",
+ "generated_by": "S1",
+ "created_at": "2026-12-05T17:40:49+00:00",
+ "items": [
+  {
+   "question_id": "CQ-0001",
+   "issue_id": "ISS-0001",
+   "requirement_id": "REQ-0001@v1",
+   "question": "How should the system verify the user's identity before resetting a password (for example, a reset link or MFA)?",
+   "target_role": "product_owner",
+   "answer": null,
+   "status": "open",
+   "method": "rule:PASSWORD_RESET_VERIFICATION"
+  }
+ ]
+}

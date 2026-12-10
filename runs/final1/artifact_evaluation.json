@@ -1,0 +1,93 @@
+{
+ "schema_version": "1.0",
+ "run_id": "final1",
+ "generated_by": "S4",
+ "created_at": "2026-12-10T17:20:16+00:00",
+ "items": [
+  {
+   "requirements_total": 2,
+   "requirements_covered": 2,
+   "uncovered_requirements": [],
+   "artifacts_total": 7,
+   "unsupported_artifacts": [],
+   "coverage": {
+    "req_to_use_case": 1.0,
+    "use_case_to_class": 0.5,
+    "class_to_code": 1.0
+   },
+   "consistency_checks": [
+    {
+     "check": "python_compiles",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "java_compiles",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "classes_missing_in_code",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "classes_missing_in_diagram",
+     "passed": true,
+     "detail": null
+    },
+    {
+     "check": "attribute_mismatches",
+     "passed": true,
+     "detail": "0 found"
+    },
+    {
+     "check": "method_mismatches",
+     "passed": true,
+     "detail": "0 found"
+    },
+    {
+     "check": "use_cases_without_actor",
+     "passed": true,
+     "detail": "0 found"
+    },
+    {
+     "check": "use_cases_without_method",
+     "passed": false,
+     "detail": "1 found"
+    },
+    {
+     "check": "actors_without_use_case",
+     "passed": true,
+     "detail": "0 found"
+    },
+    {
+     "check": "relations_to_unknown_class",
+     "passed": true,
+     "detail": "0 found"
+    }
+   ],
+   "extensions": {
+    "source": "req2code consistency.check",
+    "inconsistencies": 1,
+    "inconsistency_rate": 0.1667,
+    "run": {
+     "condition": "B",
+     "model": "qwen2.5:7b-instruct",
+     "seed": 1042,
+     "llm_calls": 5,
+     "parse_failures": 0,
+     "mock": false
+    }
+   }
+  }
+ ],
+ "diagnostics": [
+  {
+   "component": "S4",
+   "status": "warning",
+   "message": "shared model replayed from the real Qwen run demo1 (user's laptop); code, diagrams and checks regenerated with req2code's own functions",
+   "requirement_id": null
+  }
+ ]
+}

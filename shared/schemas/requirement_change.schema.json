@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "requirement_change.schema.json",
+  "title": "Requirement change (requirement_changes.json item, guide D.14)",
+  "type": "object",
+  "required": ["change_id", "requirement_id", "from_version", "to_version", "change_type", "old_text", "new_text", "diff_summary", "created_at"],
+  "properties": {
+    "change_id": {"type": "string", "pattern": "^CHG-\\d{4}$"},
+    "requirement_id": {"type": "string", "pattern": "^REQ-\\d{4}(\\.[a-z])?$"},
+    "from_version": {"type": ["string", "null"], "pattern": "^REQ-\\d{4}(\\.[a-z])?@v\\d+$"},
+    "to_version": {"type": ["string", "null"], "pattern": "^REQ-\\d{4}(\\.[a-z])?@v\\d+$"},
+    "change_type": {"enum": ["added", "modified", "deleted"]},
+    "old_text": {"type": ["string", "null"]},
+    "new_text": {"type": ["string", "null"]},
+    "diff_summary": {"type": ["string", "null"]},
+    "created_at": {"type": "string"}
+  },
+  "additionalProperties": false
+}

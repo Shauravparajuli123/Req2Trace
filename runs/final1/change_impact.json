@@ -1,0 +1,89 @@
+{
+ "schema_version": "1.0",
+ "run_id": "final1",
+ "generated_by": "S3",
+ "created_at": "2026-12-10T17:20:22+00:00",
+ "items": [
+  {
+   "change_id": "CHG-0001",
+   "impacted": [
+    {
+     "artifact_id": "CODE-src/java/User.java",
+     "artifact_type": "code",
+     "path": [
+      "REQ-0001@v2",
+      "CODE-src/java/User.java"
+     ],
+     "impact": "may_require_change",
+     "reason": "traced directly to the changed requirement; similarity to the new text 1.00 (M3)",
+     "score": 1.0
+    },
+    {
+     "artifact_id": "CODE-src/model.py",
+     "artifact_type": "code",
+     "path": [
+      "REQ-0001@v2",
+      "CODE-src/model.py"
+     ],
+     "impact": "may_require_change",
+     "reason": "traced directly to the changed requirement; similarity to the new text 0.74 (M3)",
+     "score": 0.7375
+    },
+    {
+     "artifact_id": "UC-02",
+     "artifact_type": "use_case",
+     "path": [
+      "REQ-0001@v2",
+      "UC-02"
+     ],
+     "impact": "may_require_change",
+     "reason": "realizes the changed requirement",
+     "score": null
+    },
+    {
+     "artifact_id": "CLS-User",
+     "artifact_type": "class",
+     "path": [
+      "REQ-0001@v2",
+      "CLS-User"
+     ],
+     "impact": "may_require_change",
+     "reason": "traced directly to the changed requirement",
+     "score": null
+    }
+   ],
+   "reclassification": null,
+   "new_issues": [],
+   "links_marked_suspect": [
+    "TL-00009",
+    "TL-00011",
+    "TL-00012",
+    "TL-00014",
+    "TL-00015",
+    "TL-00019",
+    "TL-00020",
+    "TL-00021",
+    "TL-00022"
+   ],
+   "extensions": {
+    "method": "suspect links downstream of the old version (E.4) + M3's live ranking of the new text; S1/S2 are not re-run on the new version here",
+    "m3_needs_review": [
+     {
+      "impact_id": "DOCIT-IMPACT-0001",
+      "change_id": "CHG-0001",
+      "affected_artifact_ids": [
+       "CLS-User",
+       "CODE-src/java/User.java",
+       "CODE-src/model.py",
+       "REQ-0001@v3",
+       "UC-02"
+      ],
+      "reason": "Existing candidate/recorded trace links to the old revision require review; absence of links does not establish absence of impact",
+      "status": "needs_review"
+     }
+    ],
+    "m3": "ok"
+   }
+  }
+ ]
+}

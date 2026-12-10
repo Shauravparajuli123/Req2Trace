@@ -1,0 +1,64 @@
+{
+ "schema_version": "1.0",
+ "run_id": "final1",
+ "generated_by": "S1+S2",
+ "created_at": "2026-12-10T17:20:15+00:00",
+ "items": [
+  {
+   "issue_id": "ISS-0001",
+   "requirement_ids": [
+    "REQ-0001@v1"
+   ],
+   "issue_type": "missing_information",
+   "source_type": "password_reset_verification",
+   "category": "missing_information",
+   "quality_attribute": "Security",
+   "severity": null,
+   "evidence": [
+    {
+     "evidence_id": "EVD-0001",
+     "requirement_id": "REQ-0001@v1",
+     "quote": "reset their password",
+     "char_start": 32,
+     "char_end": 52,
+     "verified": true
+    }
+   ],
+   "explanation": "The password-reset requirement does not specify an identity-verification mechanism. Confirm whether that detail must be included in this requirement or elsewhere.",
+   "detected_by": "S1",
+   "method": "rule:PASSWORD_RESET_VERIFICATION",
+   "status": "proposed",
+   "confidence": null,
+   "clarification_question_ids": [
+    "CQ-0001"
+   ],
+   "extensions": {
+    "rule_id": "PASSWORD_RESET_VERIFICATION",
+    "s1_source": "m1_rule_based_detector",
+    "s1_status": "needs_review",
+    "s1_local_issue_id": "ISS-0001",
+    "s1_offsets": [
+     32,
+     52
+    ],
+    "missing_item_by": "integration",
+    "missing_item": "how the user's identity is verified before a password reset"
+   },
+   "quality_attribute_source": "keyword_rule"
+  }
+ ],
+ "diagnostics": [
+  {
+   "component": "S1",
+   "requirement_id": "REQ-0001@v1",
+   "status": "not_assessed",
+   "message": "contains pronoun(s) ['their'] but no saved RaAAR prediction for it"
+  },
+  {
+   "component": "S1",
+   "requirement_id": "REQ-0002@v1",
+   "status": "not_assessed",
+   "message": "contains pronoun(s) ['it'] but no saved RaAAR prediction for it"
+  }
+ ]
+}

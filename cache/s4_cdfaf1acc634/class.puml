@@ -1,0 +1,11 @@
+@startuml
+skinparam shadowing false
+hide empty members
+class Manager {
+}
+class User {
+  identity : String
+  password : String
+  +resetPassword()
+}
+@enduml

@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+results/*.zip
+cache/*/llm_cache/
+human/*DO_NOT_SHARE*

@@ -1,0 +1,84 @@
+{
+ "schema_version": "1.0",
+ "run_id": "final1",
+ "generated_by": "S2",
+ "created_at": "2026-12-10T17:20:15+00:00",
+ "items": [
+  {
+   "classification_id": "CLF-REQ-0001@v1",
+   "requirement_id": "REQ-0001@v1",
+   "is_constraint": null,
+   "confidence": 1.0,
+   "samples_verified": 5,
+   "provenance": {
+    "component": "S2",
+    "method": "EVIDENT-RC",
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "prompt": "v4",
+    "prompt_hash": "443b9c01876d",
+    "n": 5,
+    "k": 8,
+    "temperature": 0.7,
+    "seed": 42,
+    "quant": "none",
+    "device": "mps",
+    "cache_key": "582fc1524c1c"
+   },
+   "is_functional": true,
+   "is_quality": false,
+   "category": "functional",
+   "quality_attribute": null,
+   "evidence": [
+    {
+     "evidence_id": "EVD-0002",
+     "requirement_id": "REQ-0001@v1",
+     "quote": "allow users to reset their password.",
+     "char_start": 17,
+     "char_end": 53,
+     "aspect": "F",
+     "verified": true
+    }
+   ],
+   "explanation": "Defines a functionality with a specific action but no quality constraints.",
+   "needs_review": false
+  },
+  {
+   "classification_id": "CLF-REQ-0002@v1",
+   "requirement_id": "REQ-0002@v1",
+   "is_constraint": null,
+   "confidence": 0.8,
+   "samples_verified": 5,
+   "provenance": {
+    "component": "S2",
+    "method": "EVIDENT-RC",
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "prompt": "v4",
+    "prompt_hash": "443b9c01876d",
+    "n": 5,
+    "k": 8,
+    "temperature": 0.7,
+    "seed": 42,
+    "quant": "none",
+    "device": "mps",
+    "cache_key": "582fc1524c1c"
+   },
+   "is_functional": true,
+   "is_quality": false,
+   "category": "functional",
+   "quality_attribute": null,
+   "evidence": [
+    {
+     "evidence_id": "EVD-0003",
+     "requirement_id": "REQ-0002@v1",
+     "quote": "send the monthly report",
+     "char_start": 17,
+     "char_end": 40,
+     "aspect": "F",
+     "verified": true
+    }
+   ],
+   "explanation": "Requires action but no quality mentioned",
+   "needs_review": false
+  }
+ ]
+}

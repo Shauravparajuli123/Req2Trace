@@ -1,0 +1,25 @@
+{
+ "component": "S4",
+ "method": "req2code shared-model pipeline",
+ "condition": "B",
+ "requested_condition": "B",
+ "model_key": "qwen",
+ "model": "qwen2.5:7b-instruct",
+ "backend": "ollama",
+ "seed": 1042,
+ "temperature": 0,
+ "max_rounds": 2,
+ "budget": 9000,
+ "llm_calls": 5,
+ "parse_failures": 0,
+ "seconds": 216.0,
+ "mock": false,
+ "replayed_from": "demo1",
+ "diagnostics": [
+  {
+   "component": "S4",
+   "status": "warning",
+   "message": "shared model replayed from the real Qwen run demo1 (user's laptop); code, diagrams and checks regenerated with req2code's own functions"
+  }
+ ]
+}

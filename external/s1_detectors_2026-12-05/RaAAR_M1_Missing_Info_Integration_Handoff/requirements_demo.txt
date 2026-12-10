@@ -1,0 +1,5 @@
+R1: The system shall allow users to reset their password.
+R2: The system shall send the monthly report to the manager after it is approved.
+R3: The system shall notify users.
+R4: The system shall notify users by email when their password changes.
+R5: The system shall send a monthly report.

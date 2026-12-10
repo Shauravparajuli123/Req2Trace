@@ -1,0 +1,3 @@
+# Integration layer only (no torch needed: S2 results are read from cache/). Python 3.10 or newer.
+jsonschema>=4.18
+pytest>=7

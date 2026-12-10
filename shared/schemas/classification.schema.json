@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "classification.schema.json",
+  "title": "Requirement classification (classifications.json item, guide D.6)",
+  "type": "object",
+  "required": ["classification_id", "requirement_id", "is_functional", "is_quality", "category", "quality_attribute", "evidence", "confidence", "needs_review", "provenance"],
+  "properties": {
+    "classification_id": {"type": "string", "pattern": "^CLF-REQ-\\d{4}(\\.[a-z])?@v\\d+$"},
+    "requirement_id": {"type": "string", "pattern": "^REQ-\\d{4}(\\.[a-z])?@v\\d+$"},
+    "is_functional": {"type": ["boolean", "null"]},
+    "is_quality": {"type": ["boolean", "null"]},
+    "category": {"enum": ["functional", "quality", "mixed", "other", "unclassified"]},
+    "quality_attribute": {"enum": ["Usability", "Performance", "Security", "Operational", "Reliability", "Maintainability", "Legal", null]},
+    "is_constraint": {"type": ["boolean", "null"]},
+    "evidence": {"type": "array", "items": {"$ref": "evidence.schema.json"}},
+    "explanation": {"type": ["string", "null"]},
+    "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "samples_verified": {"type": ["integer", "null"], "minimum": 0},
+    "needs_review": {"type": "boolean"},
+    "provenance": {"type": "object", "required": ["component", "method", "model"]}
+  },
+  "allOf": [
+    {"if": {"properties": {"category": {"const": "functional"}}},
+     "then": {"properties": {"is_functional": {"const": true}, "is_quality": {"const": false}}}},
+    {"if": {"properties": {"category": {"const": "quality"}}},
+     "then": {"properties": {"is_functional": {"const": false}, "is_quality": {"const": true}}}},
+    {"if": {"properties": {"category": {"const": "mixed"}}},
+     "then": {"properties": {"is_functional": {"const": true}, "is_quality": {"const": true}}}},
+    {"if": {"properties": {"category": {"const": "other"}}},
+     "then": {"properties": {"is_functional": {"const": false}, "is_quality": {"const": false}}}},
+    {"if": {"properties": {"category": {"const": "unclassified"}}},
+     "then": {"properties": {"is_functional": {"const": null}, "is_quality": {"const": null}, "needs_review": {"const": true}}}},
+    {"if": {"properties": {"is_quality": {"const": true}}, "required": ["is_quality"]},
+     "then": {"properties": {"quality_attribute": {"type": "string"}}},
+     "else": {"properties": {"quality_attribute": {"const": null}}}}
+  ],
+  "additionalProperties": true
+}

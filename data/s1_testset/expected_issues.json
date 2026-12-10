@@ -1,0 +1,27 @@
+{
+ "about": "Hand-labelled issues for data/s1_testset/requirements.txt. A found issue matches an expected one when its issue_type is in accept_types, it names exactly the listed requirements, and its evidence quote shares a content word with key_phrase. Requirements not listed (R15, R16) should have no issue; extra issues are reported, not failed.",
+ "issues": [
+  {"id": "E01", "requirements": ["R1"], "accept_types": ["missing_information"], "key_phrase": "reset their password",
+   "why": "a password reset with no identity verification stated", "missing_item": "how the user's identity is verified before the reset"},
+  {"id": "E02", "requirements": ["R2"], "accept_types": ["ambiguity"], "key_phrase": "it",
+   "why": "'it' may refer to the monthly report or the manager"},
+  {"id": "E03", "requirements": ["R3"], "accept_types": ["ambiguity", "untestable"], "key_phrase": "load fast",
+   "why": "'fast' has no measurable value"},
+  {"id": "E04", "requirements": ["R4"], "accept_types": ["untestable", "ambiguity"], "key_phrase": "highly available",
+   "why": "no availability target such as 99.9%"},
+  {"id": "E05", "requirements": ["R5"], "accept_types": ["ambiguity", "untestable"], "key_phrase": "easy to use",
+   "why": "'easy to use' has no measurable criterion"},
+  {"id": "E06", "requirements": ["R6"], "accept_types": ["compound"], "key_phrase": "create user accounts and delete inactive accounts",
+   "why": "two separate actions in one requirement"},
+  {"id": "E07", "requirements": ["R7", "R8"], "accept_types": ["conflict"], "key_phrase": "within 2 seconds within 5 seconds",
+   "why": "two different time limits for the same action"},
+  {"id": "E08", "requirements": ["R9", "R10"], "accept_types": ["inconsistency"], "key_phrase": "Customers Clients",
+   "why": "two names for the same role"},
+  {"id": "E09", "requirements": ["R11", "R12"], "accept_types": ["overlap"], "key_phrase": "delivery address",
+   "why": "both requirements describe changing the delivery address"},
+  {"id": "E10", "requirements": ["R13"], "accept_types": ["missing_information"], "key_phrase": "store customer credit card numbers",
+   "why": "sensitive data with no protection (encryption, access) stated", "missing_item": "how the stored card numbers are protected"},
+  {"id": "E11", "requirements": ["R14"], "accept_types": ["missing_information"], "key_phrase": "10",
+   "why": "a number with no unit", "missing_item": "the unit of the maximum upload size"}
+ ]
+}

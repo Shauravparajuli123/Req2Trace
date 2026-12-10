@@ -1,0 +1,30 @@
+{
+ "schema_version": "1.0",
+ "run_id": "final1",
+ "generated_by": "change_handler",
+ "created_at": "2026-12-10T17:20:22+00:00",
+ "items": [
+  {
+   "requirement_id": "REQ-0001",
+   "version": 2,
+   "previous_version": "REQ-0001@v1",
+   "text": "The system shall allow users to reset their password. How the user's identity is verified before a password reset shall be specified (TBD, see CQ-0001).",
+   "applied_resolution_ids": [
+    "RES-0001"
+   ],
+   "change_reason": "refinement",
+   "classification_id": null,
+   "status": "superseded"
+  },
+  {
+   "requirement_id": "REQ-0001",
+   "version": 3,
+   "previous_version": "REQ-0001@v2",
+   "text": "The system shall allow users to reset their password using MFA.",
+   "applied_resolution_ids": [],
+   "change_reason": "change_request",
+   "classification_id": null,
+   "status": "active"
+  }
+ ]
+}

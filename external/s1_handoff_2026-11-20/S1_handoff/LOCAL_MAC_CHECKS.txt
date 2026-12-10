@@ -1,0 +1,11 @@
+This archive was prepared from conversation-uploaded archives, not directly from the Mac working folder. On the Mac, run these read-only checks and send output to integration:
+
+cd ~/Desktop/Research/RaAAR_Research_Code_Complete
+git rev-parse HEAD
+git status --short
+conda activate roberta-research
+unalias python 2>/dev/null
+python -c "import sys,torch,transformers; print(sys.version); print(torch.__version__); print(transformers.__version__)"
+python -m unittest discover -s tests -v
+find cv_outputs -path "*/predictions.csv" -print
+find . -type f \( -name "pytorch_model.bin" -o -name "model.safetensors" \) -print

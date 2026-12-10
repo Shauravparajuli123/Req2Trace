@@ -1,0 +1,288 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+% IEEE conference-style layout reproduced with standard LaTeX (same preamble as the earlier drafts)
+\usepackage[letterpaper,top=0.75in,bottom=1in,left=0.625in,right=0.625in,columnsep=0.25in]{geometry}
+\IfFileExists{newtxtext.sty}{\usepackage{newtxtext,newtxmath}}{\usepackage{mathptmx}}
+\usepackage[T1]{fontenc}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,array,multirow,cite,url,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec,caption,enumitem}
+\setlength{\parindent}{1em}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\titleformat{\section}{\centering\normalsize\scshape}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\itshape}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{3pt}
+\captionsetup[table]{labelsep=newline,font={footnotesize,sc},justification=centering}
+\captionsetup[figure]{labelsep=period,font=footnotesize}
+\renewcommand{\tablename}{TABLE}
+\renewcommand{\thetable}{\Roman{table}}
+\renewcommand{\figurename}{Fig.}
+\setlist{nosep,leftmargin=1.2em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\pagestyle{plain}
+\input{final_numbers.tex}
+
+\begin{document}
+\title{\vspace{-1.2em}\Large Req2Trace: An Integrated Pipeline from Natural-Language Requirements to Traceable Design and Code, with Issue Detection, Classification and Change Impact}
+\author{Ashim, Suman, Ben, and Shaurav Parajuli\\
+\small Department of Computer Science, Utica University, Utica, NY, USA\\
+\small CSC-635 Data Science for Software Development, final paper, 10 December 2026}
+\date{}
+\maketitle
+
+\begin{abstract}
+\textbf{\textit{Abstract}---Requirements are written in natural language, and every later artefact (design, code, tests) depends on them. Problems in a requirement, such as missing details or ambiguous words, are copied into the design and the code, and when a requirement changes, teams rarely know which artefacts are affected. This paper presents Req2Trace, a software product that integrates four modules developed by the team into one pipeline: (M1) issue detection with verbatim evidence and clarification questions, (M2) evidence-quoting requirement classification and refinement, (M3) requirement-to-code traceability with coverage and change-impact analysis, and (M4) generation of a use-case diagram, a class diagram and Python/Java code from one shared model. The modules keep their own code and environments; thin adapters convert their input and output to a shared JSON contract of 15 schemas with versioned identifiers, and one command runs the whole chain and writes a report. A test suite of 58 tests passes (57 passed, 1 skipped). On the integrated demonstration, every active requirement is covered by a chain from the original requirement through the issue, its evidence, the resolution and the refined version to use cases, classes and compiled code, and a requirement change marks \FinSuspect{} downstream links as suspect and lists \FinImpacted{} possibly affected artefacts. The module benchmarks are reported from each module's own evaluation: M2 reaches an exact match of 0.70 on iTrust, M3 reaches a mean average precision of 0.29--0.43 on three traceability benchmarks, and M4 reduces cross-artefact inconsistencies from 3.1--17.0 per case to 1.6 over 1,260 runs. The integration shows that the modules work together and keep end-to-end traceability; it does not measure the accuracy of the integrated output, for which no reference annotation exists yet.}
+\end{abstract}
+
+\noindent\textbf{\textit{Index Terms}---requirements engineering, requirements quality, requirement classification, traceability, change impact analysis, UML generation, large language models, software integration.}
+
+\section{Introduction}
+A requirement such as ``The system shall allow users to reset their password'' looks complete, but it does not say how the user's identity is verified. If nobody notices, the design and the code are built without that check. Later, when the requirement changes (``\ldots using MFA''), the team must find every use case, class and file that depends on it. Both problems are about \emph{connections}: between a requirement and its weaknesses, between a requirement and the artefacts built from it, and between versions of the same requirement.
+
+In the first part of the course the team built four modules, one for each stage of this problem: M1 (requirement issue detection), M2 (requirement classification), M3 (requirements-to-code traceability) and M4 (requirements to use-case diagram, class diagram and code). Each module was developed and evaluated on its own data sets, with its own language environment and its own identifiers. This paper describes how the four modules were integrated into one product, Req2Trace, and evaluates the integrated product.
+
+The integration had four constraints. (1) Each module's code must stay unchanged, because each module is also a research artefact with published results. (2) The modules have conflicting environments (for example, M1 uses PyTorch 2.2 and Python 3.10, M2 uses PyTorch 2.15 and Python 3.13, M4 needs an LLM server), so they cannot share one Python process. (3) Every artefact must be traceable back to the requirement version it came from, including the issues and resolutions in between. (4) The result must run with one command and be testable without a GPU.
+
+\noindent\textbf{Contributions.} (1) An integration architecture with a shared JSON contract of 15 schemas, versioned requirement identifiers and a typed trace-link graph (Section~III); (2) four adapters that run the unchanged modules in their own environments, two of them as subprocesses, and convert their output to the contract (Section~IV); (3) an orchestrator that runs requirements $\rightarrow$ issues $\rightarrow$ classification and refinement $\rightarrow$ design and code $\rightarrow$ traceability $\rightarrow$ change impact $\rightarrow$ report in one command, with cached replay of the LLM steps (Section~V); (4) a test suite of 58 tests and an end-to-end demonstration with a real LLM (Sections~VI--VII); and (5) an analysis of what the integrated product can and cannot claim (Sections~VIII--IX).
+
+\section{Background and Related Work}
+\subsection{Requirement quality and ambiguity}
+Anaphoric ambiguity occurs when a pronoun such as ``it'' or ``their'' can refer to more than one noun. Ezzini et al.~\cite{ezzini2022} built the DAMIR data set and compared several detection solutions. M1 (RaAAR) builds on this line of work with a transformer detector and a candidate ranker; Req2Trace adds rule-based detectors for missing information and other issue types, each labelled with its author.
+
+\subsection{Requirement classification}
+The PROMISE NFR data set~\cite{clelandhuang2006} labels requirements as functional or non-functional with quality attributes. M2 (EVIDENT-RC) classifies requirements with a small LLM that must quote the words supporting each label, retrieves similar labelled examples with Sentence-BERT embeddings~\cite{reimers2019}, and votes over several samples.
+
+\subsection{Traceability link recovery}
+Information-retrieval methods rank code files for each requirement by text similarity~\cite{antoniol2002}. FTLR~\cite{hey2021} adds fine-grained requirement-to-code relations and provides the iTrust, eTour and SMOS benchmarks that M3 (DoCIT) uses; LiSSA~\cite{lissa2025} provides a replication package for these benchmarks. DoCIT ranks code with TF-IDF and tests whether a reviewed glossary and static Java relations improve the ranking.
+
+\subsection{UML and code generation with LLMs}
+LLMs can draft class diagrams from requirements~\cite{nguyen2026,nomad2026,cheng2026}, and model-driven pipelines also emit code~\cite{babaalla2025}, but these studies generate one artefact at a time and do not check that use cases, classes and code agree. M4 (req2code) generates all three from one validated shared model~\cite{parajuli2026} with Qwen2.5-7B~\cite{qwen2024}.
+
+None of these works connects issue detection, classification, design generation and traceability in one chain with versioned requirements; Req2Trace does this by integration rather than by a new algorithm.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig/arch.pdf}
+\caption{Req2Trace architecture. The four modules (blue) run unchanged behind adapters; all data flows through the shared JSON contract in one run folder. A requirement change (orange) creates a new version and marks downstream links as suspect; M3 reports the impact.}
+\label{fig:arch}
+\end{figure*}
+
+\section{System Architecture}
+\subsection{Overview}
+Fig.~\ref{fig:arch} shows the product. An orchestrator calls each module through an \emph{adapter}, a small wrapper that converts the module's own input and output to the shared contract. Every intermediate result is written as a JSON file to one run folder (\texttt{runs/<run\_id>/}), so any stage can be inspected, re-run or replaced by cached output. The pipeline has nine steps: (1) ingest assigns identifiers; (2) M1 detects issues; (3--5) M2 classifies the requirements and issues, proposes resolutions and writes refined requirement versions; (6) M4 generates use cases, a class diagram and code; (7) the trace-link builder and M3 build links and compute coverage; (8) a requirement change creates a new version and M3 reports the impact; (9) a report and a zip file are written.
+
+\subsection{Shared contract}
+The contract consists of 15 JSON schemas (Table~\ref{tab:contract}). Every file has an envelope with the run identifier, the producing module, the items and a list of \emph{diagnostics}, in which a module states what it did not assess or could not do; a missing capability is reported, never silently skipped. Identifiers are stable and typed: \texttt{REQ-0001@v1} is version~1 of requirement 1, \texttt{ISS-0001} an issue, \texttt{EVD-0001} a verbatim evidence quote with character offsets, \texttt{UC-02} a use case, \texttt{CLS-User} a class and \texttt{CODE-src/model.py} a code file. A refinement or change never edits a requirement; it creates a new version and marks the old one as superseded.
+
+\begin{table}[t]
+\caption{Shared contract objects and their producers}
+\label{tab:contract}
+\centering\footnotesize
+\begin{tabular}{L{2.35cm}L{1.55cm}L{3.55cm}}
+\toprule
+Object (file) & Producer & Key fields \\
+\midrule
+requirement & ingest, M2 & ID@version, text, status \\
+issue, evidence & M1 & type, verbatim quote, offsets \\
+clarification question & M1 & question, target role \\
+classification & M2 & category, attribute, quote, confidence \\
+resolution, refined req. & M2 & type, applied to, new version \\
+use case, class diagram & M4 & \texttt{derived\_from} (versions, UCs) \\
+code skeleton & M4 & path, implements, compiles, hash \\
+trace link & shared, M3 & type, method, status, score \\
+coverage report & M3 & uncovered, unsupported, checks \\
+requirement change & change handler & from/to version, suspect links \\
+change impact & M3 & impacted artefact, path, score \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Trace-link graph}
+Links are typed: \texttt{has\_issue}, \texttt{has\_evidence}, \texttt{resolved\_by} and \texttt{refined\_to} connect requirements, issues and versions; \texttt{realized\_by} (requirement $\rightarrow$ use case), \texttt{designed\_by} (use case $\rightarrow$ class), \texttt{implemented\_by} (class $\rightarrow$ code) and \texttt{traces\_to} (requirement $\rightarrow$ any artefact) connect requirements to artefacts. Each link records its method (\texttt{explicit}, \texttt{embedding}, \texttt{rule}, \texttt{manual}), status (\texttt{valid}, \texttt{candidate}, \texttt{suspect}) and the module that created it. Explicit links are built from the \texttt{derived\_from} lists that M4 writes on every generated element; M3 adds \emph{candidate} links that are never validated automatically.
+
+\subsection{Change handling}
+A change creates a new requirement version (\texttt{REQ-0001@v3}), adds a \texttt{refined\_to} link from the old version and marks every link downstream of the old version as \texttt{suspect}. M3 then lists the artefacts on those paths and scores them against the new text. Artefacts are not regenerated automatically: the impact list is a review list for a person.
+
+\section{Modules and Adapters}
+\subsection{M1: Issue detection}
+RaAAR detects anaphoric ambiguity: a RoBERTa/SpanBERT detector decides whether a pronoun is ambiguous, a ranker orders the candidate nouns, and a rule-based checker compares a candidate's capability with outside documents. It was trained and evaluated on DAMIR (587 pronoun records) and ReqEval (109). No saved model weights or prediction command for new sentences were available, so the adapter runs RaAAR in \emph{saved-output mode}: it reads RaAAR's saved records and predictions, locates each pronoun in the requirement text and converts predictions into issues with verbatim evidence. M1 also includes a rule-based missing-information detector with five rules (e.g., \texttt{PASSWORD\_RESET\_VERIFICATION}). Additional rules, labelled as such in every issue, cover vague terms, untestable wording, numbers without units, sensitive data, TBD markers, compound requirements, conflicts, overlaps and mixed terms. Each issue gets an explanation and a clarification question from templates.
+
+\subsection{M2: Classification and refinement}
+EVIDENT-RC labels each requirement as functional (F), quality (Q) or both, with a quality attribute. The LLM sees the eight most similar labelled PROMISE requirements (MiniLM embeddings), must quote the words that support each label, and votes over five samples; a quote that is not found verbatim invalidates the label. The adapter runs EVIDENT-RC as a subprocess in its own environment, maps F/Q to the shared categories, and caches the result under a hash of the input. Resolutions are generated from templates per issue category; applying a resolution writes a refined requirement version.
+
+\subsection{M3: Traceability, coverage and impact}
+DoCIT Phase~1 ranks code files for each requirement with TF-IDF over identifier-split tokens (unigrams and bigrams, sublinear term frequency), scales the scores per requirement to $[0,1]$, and tests a draft glossary and static Java call, import and inheritance edges as extra context. For the pipeline, M3 provides an integration wrapper (\texttt{docit\_traceability\_adapter.py}) whose live mode applies the no-context TF-IDF ranking to the requirement texts and the generated code and returns the top five files with a raw cosine of at least 0.05 as \emph{candidate} links that require human review. The Req2Trace adapter passes the active requirement versions and the file contents to this wrapper, converts its links to \texttt{traces\_to} candidates, and adds two functions that DoCIT does not have: coverage (uncovered requirements, artefacts with no requirement path, coverage ratios, broken references) and change impact (artefacts on suspect paths, scored against the new text with the DoCIT ranking, plus its conservative \texttt{needs\_review} list).
+
+\subsection{M4: Design and code generation}
+req2code extracts candidate elements with dependency-parsing rules and coreference resolution (Result~1), detects, confirms and resolves six ambiguity types (Result~2), and gives the cleaned candidates as hints to four LLM agents (use case, class and attribute, relationship, verifier) that build one validated, ID-linked shared model. From this model it renders PlantUML use-case and class diagrams and Python and Java code, compiles the code and runs consistency checks~\cite{parajuli2026}. Every element records its source requirement IDs. The adapter runs req2code unchanged as a subprocess with the full method (condition~B), Qwen2.5-7B-Instruct through Ollama, temperature~0 and seed 1042, maps req2code's per-run identifiers (R1, UC1) to the shared ones, and caches each run.
+
+\section{Implementation}
+Table~\ref{tab:impl} summarises the technology. The integration layer is written in Python 3.10--3.13 with \texttt{jsonschema} and \texttt{pytest}; it has no machine-learning dependencies, so it runs on any laptop. The two modules with heavy or conflicting environments (M2, M4) run as subprocesses with their own interpreter (\texttt{EVIDENT\_RC\_PYTHON}, \texttt{S4\_PYTHON}); M1 runs in saved-output mode; M3 runs in-process on the CPU. LLM results are cached under a hash of the input text and the settings (\texttt{cache/s2\_*}, \texttt{cache/s4\_*}), so a finished run can be replayed without a GPU and the tests use real model output when it is cached.
+
+\begin{table}[t]
+\caption{Implementation of the four modules in Req2Trace}
+\label{tab:impl}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}\begin{tabular}{L{0.5cm}L{2.2cm}L{2.2cm}L{2.5cm}}
+\toprule
+ & Model / method & Runtime & Integration \\
+\midrule
+M1 & RaAAR (RoBERTa/ SpanBERT) + 5 rules & Py 3.10, PyTorch 2.2, CPU & saved outputs; rules in-process \\
+M2 & EVIDENT-RC, Llama-3.1-8B or Qwen2.5-3B & Py 3.13, PyTorch 2.15, GPU/MPS & subprocess, cached \\
+M3 & DoCIT TF-IDF (no-context) & Py, scikit-learn, CPU & in-process wrapper \\
+M4 & req2code, 4 agents, Qwen2.5-7B & Py, spaCy, Ollama, GPU or CPU & subprocess, cached \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The repository is organised as \texttt{shared/} (contract, identifiers, links, change handler), \texttt{integration/} (orchestrator, adapters, report), \texttt{external/} (each module's unchanged code), \texttt{tests/}, \texttt{data/} and \texttt{runs/}. One command runs the product:
+{\small\begin{verbatim}
+python -m integration.run_pipeline --run-id demo \
+  --change REQ-0001 "...reset their password
+  using MFA."
+\end{verbatim}}
+It prints the coverage summary and writes \texttt{REPORT.md}, \texttt{report.html} (full trace chains, trace matrix, coverage, impact, diagnostics, diagrams) and \texttt{results/<run\_id>.zip}. A setup script, a run guide for Windows, Linux, Jetstream2 and Google Colab, and a module hand-back document are part of the repository.
+
+\section{Functionality: End-to-End Demonstration}
+The demonstration input has two requirements: R1 ``The system shall allow users to reset their password.'' and R2 ``The system shall send the monthly report to the manager after it is approved.''
+
+\noindent\textbf{Steps 1--5.} Ingest creates \texttt{REQ-0001@v1} and \texttt{REQ-0002@v1}. M1's rule \texttt{PASSWORD\_RESET\_VERIFICATION} raises \texttt{ISS-0001} (missing information, security) on R1 with the verbatim evidence ``reset their password'' and the question ``How should the system verify the user's identity before resetting a password (for example, a reset link or MFA)?''. The pronouns ``their'' and ``it'' are reported as \emph{not assessed}, because RaAAR has no saved prediction for this text. M2 (EVIDENT-RC with Qwen2.5-3B, cached) classifies both requirements as functional, quoting ``allow users to reset their password.'' (confidence 1.0) and ``send the monthly report'' (0.8); the resolution \texttt{RES-0001} (\texttt{add\_detail}) produces \texttt{REQ-0001@v2}, which adds that the verification method must be specified.
+
+\noindent\textbf{Step 6.} M4 with Qwen2.5-7B (5 LLM calls, 216~s on a laptop CPU, no parse failures) generates the use cases \texttt{UC-01} Send Monthly Report (actor Manager) and \texttt{UC-02} Reset Password (actor User), the classes \texttt{User} (identity, password, \texttt{resetPassword()}) and \texttt{Manager}, and the files \texttt{model.py}, \texttt{User.java} and \texttt{Manager.java}; the Python and Java code compile.
+
+\noindent\textbf{Steps 7--8.} The final run (\texttt{final1}) replays M4's shared model from this Qwen run through the final adapters; req2code's own functions regenerate the code, diagrams and checks, so no LLM is needed to reproduce it. The trace-link builder creates the explicit chain, and M3 (DoCIT adapter, live mode) adds \FinCandidates{} candidate requirement-to-code links (R1: \texttt{User.java} 1.00, \texttt{model.py} 0.75; R2: \texttt{Manager.java} 1.00, \texttt{model.py} 0.32; per-requirement min--max scores). Fig.~\ref{fig:chain} shows the resulting chain for R1. The change of R1 to ``\ldots using MFA'' creates \texttt{REQ-0001@v3}, marks \FinSuspect{} links as suspect, and M3 lists \FinImpacted{} artefacts that may need to change (Table~\ref{tab:demo}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig/chain.pdf}
+\caption{Real trace chain for R1 in the demonstration run: from the original requirement through M1's issue and M2's resolution to the refined version, M4's use case, class and code, and the change to version~3.}
+\label{fig:chain}
+\end{figure*}
+
+\section{Testing}
+Testing was done at three levels (Table~\ref{tab:tests}). \emph{Contract tests} validate every example object against the 15 schemas. \emph{Unit tests} check each adapter's conversion (both RaAAR prediction formats, pronoun location rules, that benchmark gold labels are never used as predictions, the EVIDENT-RC field mapping) and the additional rules on sentences outside the rule test set. \emph{End-to-end tests} run the orchestrator on the password-reset scenario, on 28 real DAMIR contexts, on M1's detectors, and on steps 6--9 in four combinations: fake M3 and M4 (shared plumbing), real M4 with fake M3, fake M4 with real M3, and both real. A negative test adds a hand-made class with no requirement and checks that M3 reports it as unsupported. Real modules are tested with their real output when it is cached; otherwise M4 uses req2code's offline mock LLM, which every output then labels as a mock.
+
+\begin{table}[t]
+\caption{Test suite of the integrated product}
+\label{tab:tests}
+\centering\footnotesize
+\begin{tabular}{L{4.1cm}rL{2.6cm}}
+\toprule
+Test file & Tests & Checks \\
+\midrule
+contracts/test\_examples & 7 & schemas, examples \\
+unit/test\_shared & 4 & IDs, links, versions \\
+unit/test\_s1\_adapter, real\_handoff & 8 & M1 conversion \\
+unit/test\_issue\_rules & 16 & rule false alarms \\
+unit/test\_s2\_adapter & 3 & M2 mapping \\
+e2e/test\_password\_reset & 5 & steps 1--5 \\
+e2e/test\_raaar\_sample & 4 & real DAMIR sample \\
+e2e/test\_s1\_detectors & 6 & M1 detectors \\
+e2e/test\_steps\_6\_9 & 5 & M3, M4, change, negative \\
+\midrule
+Total & 58 & 57 passed, 1 skipped \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The skipped test compares an M2 rule with EVIDENT-RC's source code, which is not in the shared repository. All 58 tests were also run on a Windows laptop after the real Qwen run, with the same result. In addition, the integrated module code was verified against each module's own release: the four DoCIT Phase~1 source files and the draft knowledge file are byte-identical to the SHA-256 values in the M3 run manifest, and re-running the M3 experiment on the FTLR archive reproduces all 15 comparisons, including identical static-graph counts (iTrust 226 parsed files, 1,331 edges; eTour 115, 443; SMOS 98, 846).
+
+\section{Results and Analysis}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig/results.pdf}
+\caption{Module benchmark results. (a) M4 on 60 test cases, mean over 3 runs: the full method B (blue) against its ablations A, C, D and the baselines I, Q, O defined in~\cite{parajuli2026}. (b) M3 on the FTLR benchmarks, reproduced with the M3 code: mean average precision without context (the mode used in Req2Trace) and with static Java edges.}
+\label{fig:results}
+\end{figure*}
+\subsection{Module results on their benchmarks}
+Table~\ref{tab:modules} reports each module's quality on its own benchmark. Fig.~\ref{fig:results} plots the two results that matter most for the integration. These numbers come from each module's evaluation, not from the integrated demonstration.
+
+\begin{table}[t]
+\caption{Module results on their own benchmarks}
+\label{tab:modules}
+\centering\footnotesize
+\begin{tabular}{L{0.55cm}L{2.55cm}L{4.4cm}}
+\toprule
+ & Benchmark & Result \\
+\midrule
+M1 & rule test set, 11 labelled issues & 10 of 11 found, 0 extra (all detectors); missing-information rules alone 1 of 11 \\
+ & PROMISE, 625 req. & 81 flags on 60 requirements; 21 of 28 additional-rule flags judged real (one reader) \\
+\midrule
+M2 & PROMISE, 13 held-out projects & exact match 0.55, macro-F1 0.82, F+Q F1 0.34 \\
+ & Dalpiaz-4 (331) & exact match 0.61, F+Q F1 0.44 \\
+ & iTrust (336) & exact match 0.70, F precision 0.95, F recall 0.94 \\
+\midrule
+M3 & iTrust (105 linked req.) & MAP 0.293 (no context), 0.307 (+ graph); P@5 0.19, R@5 0.39 \\
+ & eTour (57) & MAP 0.405, 0.425; P@5 0.35, R@5 0.34 \\
+ & SMOS (67) & MAP 0.375, 0.396; P@5 0.50, R@5 0.17 \\
+\midrule
+M4 & 60 test cases $\times$ 7 conditions $\times$ 3 runs & inconsistencies per case 1.62 vs.\ 17.02 / 5.89 / 3.13 for three baselines (Holm $p \le 0.011$); code compiles in 100\% of runs; class F1 0.634 vs.\ 0.698 for the best baseline \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+M2's benchmark numbers were measured with Llama-3.1-8B; the demonstration used the cached Qwen2.5-3B configuration. M3's numbers were produced with the M3 code on the FTLR benchmark archive; the live mode used in Req2Trace corresponds to the ``no context'' rows. In DoCIT, static Java edges raised MAP by about 0.02 on every project, while the unreviewed glossary did not change it.
+
+\subsection{Integrated system results}
+Table~\ref{tab:demo} reports the integrated demonstration with the real LLM.
+
+\begin{table}[t]
+\caption{Integrated demonstration (R1, R2, change of R1 to MFA)}
+\label{tab:demo}
+\centering\footnotesize
+\begin{tabular}{L{4.4cm}L{2.9cm}}
+\toprule
+Measure & Value \\
+\midrule
+Active requirements covered by a chain & 2 of 2 (100\%) \\
+Unsupported artefacts & 0 \\
+Use case $\rightarrow$ class coverage & \FinUCClass \\
+Class $\rightarrow$ code coverage & 100\% \\
+Python and Java code compile & yes \\
+M4 cross-artefact inconsistencies & 1 (UC-01 has no method) \\
+M3 candidate links (requirement $\rightarrow$ code) & \FinCandidates \\
+M3 top file on M4's explicit chain & \FinAgree \\
+Links marked suspect by the change & \FinSuspect \\
+Artefacts listed as possibly impacted & \FinImpacted \\
+Tests & 57 passed, 1 skipped \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Analysis}
+\noindent\textbf{End-to-end traceability works.} Every artefact in the run can be traced back to the requirement version and, for R1, to the issue, its evidence and the resolution that caused the refinement (Fig.~\ref{fig:chain}). When R1 changed, the chain identified the use case, the class and both code files as possibly affected; no artefact had to be searched by hand.
+
+\noindent\textbf{The modules check each other.} M3's ranking is independent of M4's \texttt{derived\_from} lists, so agreement between them is a consistency signal: \FinAgreeText. Conversely, M4's own consistency checks found one use case without a realising method (Send Monthly Report), and M3's coverage computation found the use-case-to-class gap for R2: the LLM created a \texttt{Manager} class but no \texttt{Report} class. These are real weaknesses of the generated design that the integrated product makes visible.
+
+\noindent\textbf{Consistency is not correctness.} M4's benchmark shows that one shared model produces far more consistent artefacts than separate prompts, but not more accurate classes. The same holds for the integrated product: the chain is complete and consistent, but the R1 design has one class where a designer would expect at least an authentication service. The integration guarantees traceability, not design quality.
+
+\noindent\textbf{Honest reporting of missing capabilities.} The diagnostics show what was not assessed: pronouns in the demonstration text (no saved RaAAR prediction), classification of the changed version (M2 is not re-run after a change) and Java compilation when no compiler is installed. Issue types that M1 does not cover are filled by additional rules that are labelled as such in every issue and in the report.
+
+\section{Limitations and Threats to Validity}
+The integrated demonstration has two requirements and no reference annotation, so it shows behaviour, not accuracy; precision and recall of the integrated output, in particular of the change impact, still need hand-made reference sets. M1 cannot assess pronouns in new text, because no RaAAR checkpoint and prediction command were available. M2 classifies new requirements only in its own GPU environment or from cache. M3's links are lexical candidates; its scores are per-requirement min--max values that rank files but are not confidence values, and it scores code files only (use cases and classes are covered by M4's explicit links). The coverage and impact rules were written in the integration layer because DoCIT has none. After a change, the artefacts are not regenerated and M1 and M2 are not re-run on the new version. Finally, the module benchmarks use different data sets, so the modules' quality numbers cannot be compared with each other.
+
+\section{Conclusion and Future Work}
+Req2Trace integrates four modules into one product that turns natural-language requirements into issues with evidence, classified and refined requirement versions, use cases, a class diagram and compiled code, and keeps every artefact traceable to the requirement version it came from. A shared JSON contract with versioned identifiers, thin adapters and cached subprocess execution allowed the modules to keep their own code and environments; one command runs the whole chain, and 57 of 58 tests pass. The integration also made weaknesses visible that no single module could see, such as a generated use case without a class. Future work: a reference-annotated set of requirements and change scenarios to measure the accuracy of the integrated output; a live prediction mode for RaAAR; re-running M1, M2 and M4 automatically on a changed requirement; a human approval step before refinements are applied; and feeding M3's candidate links and gaps back to M4's verifier agent.
+
+\noindent\textbf{Team contributions.} All four modules, the shared contract, the adapters, the pipeline and this paper were developed collaboratively by the whole team.
+
+\noindent\textbf{Code and data.} Repository with source code, module documentation, architecture diagrams and results: \url{https://github.com/Shauravparajuli123/Req2Trace}
+
+\begin{thebibliography}{99}\footnotesize
+\bibitem{ezzini2022} S.~Ezzini, S.~Abualhaija, C.~Arora, and M.~Sabetzadeh, ``Automated handling of anaphoric ambiguity in requirements: A multi-solution study,'' in \emph{Proc. ICSE}, 2022, pp.~187--199.
+\bibitem{clelandhuang2006} J.~Cleland-Huang, R.~Settimi, X.~Zou, and P.~Solc, ``The detection and classification of non-functional requirements with application to early aspects,'' in \emph{Proc. IEEE RE}, 2006, pp.~39--48.
+\bibitem{reimers2019} N.~Reimers and I.~Gurevych, ``Sentence-BERT: Sentence embeddings using Siamese BERT-networks,'' in \emph{Proc. EMNLP-IJCNLP}, 2019, pp.~3982--3992.
+\bibitem{antoniol2002} G.~Antoniol, G.~Canfora, G.~Casazza, A.~De~Lucia, and E.~Merlo, ``Recovering traceability links between code and documentation,'' \emph{IEEE Trans. Softw. Eng.}, vol.~28, no.~10, pp.~970--983, 2002.
+\bibitem{hey2021} T.~Hey, F.~Chen, S.~Weigelt, and W.~F.~Tichy, ``Improving traceability link recovery using fine-grained requirements-to-code relations,'' in \emph{Proc. IEEE ICSME}, 2021, pp.~12--22, doi:10.1109/ICSME52107.2021.00008.
+\bibitem{lissa2025} LiSSA replication package and benchmark documentation, Zenodo, 2025, doi:10.5281/zenodo.14714706.
+\bibitem{nguyen2026} J.~Nguyen, R.~E.~Koe, F.~Wang, C.~Arora, and A.~Ferrari, ``Class model generation from requirements using large language models,'' in \emph{Proc. MSSiS '26}, ACM, 2026, doi:10.1145/3786146.3788643.
+\bibitem{nomad2026} P.~Giannouris and S.~Ananiadou, ``NOMAD: A multi-agent LLM system for UML class diagram generation from natural language requirements,'' arXiv:2511.22409v2, 2026.
+\bibitem{cheng2026} Y.~Cheng, Y.~Huang, S.~Yao, Y.~Qian, L.~Zhang, X.~Fang, and T.~Wu, ``Large language models for UML class diagram modeling: A preliminary empirical evaluation,'' \emph{Appl. Sci.}, vol.~16, Art.~6540, 2026, doi:10.3390/app16136540.
+\bibitem{babaalla2025} Z.~Babaalla, A.~Jakimi, and M.~Oualla, ``LLM-driven MDA pipeline for generating UML class diagrams and code,'' \emph{IEEE Access}, vol.~13, pp.~171266--171286, 2025, doi:10.1109/ACCESS.2025.3615828.
+\bibitem{parajuli2026} ``From natural-language requirements to a consistent use-case diagram, class diagram and code skeleton: An ambiguity-aware, rule-grounded multi-agent LLM approach,'' CSC-635 final paper, Utica University, 2026.
+\bibitem{qwen2024} Qwen Team, ``Qwen2.5 technical report,'' arXiv:2412.15115, 2024.
+\end{thebibliography}
+\end{document}

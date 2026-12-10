@@ -1,0 +1,19 @@
+# M1 detector test set (written for the team integration, 2026-11-30).
+# Each issue type of the project brief appears at least once; R15 and R16 are meant to be clean.
+# Expected issues: expected_issues.json (hand-labelled).
+R1: The system shall allow users to reset their password.
+R2: The system shall send the monthly report to the manager after it is approved.
+R3: The search page shall load fast.
+R4: The system shall be highly available.
+R5: The user interface shall be easy to use.
+R6: The administrator shall create user accounts and delete inactive accounts.
+R7: The system shall display search results within 2 seconds.
+R8: The system shall display search results within 5 seconds.
+R9: Customers shall be able to view the status of their orders.
+R10: Clients shall be able to cancel an order before shipping.
+R11: Registered users shall be able to update their delivery address.
+R12: A registered user shall be able to change the delivery address stored in their profile.
+R13: The system shall store customer credit card numbers.
+R14: The maximum upload size shall be 10.
+R15: The system shall log every failed login attempt with the time and the user name.
+R16: The system shall lock an account after five failed login attempts within 10 minutes.

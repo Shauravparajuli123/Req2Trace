@@ -1,0 +1,14 @@
+{
+ "_note": "MANUAL REFERENCE FIXTURE, not M1 output. M1's RaAAR detects pronoun (anaphoric) ambiguity only and has no missing-information detector, so the guide's R1 issue (A.3, H.8 step 2) is supplied here by hand and labelled detected_by = reference_fixture. Allowed by M1's own guide, H.5: 'manual/reference issue clearly labeled'.",
+ "issues": [
+  {"source_id": "R1",
+   "issue_type": "missing_information",
+   "source_type": "missing_identity_verification",
+   "quote": "reset their password",
+   "explanation": "The requirement allows a password reset but does not say how the user's identity is verified first.",
+   "missing_item": "the method used to verify the user's identity before the reset",
+   "severity": "high",
+   "question": "How should the system verify a user's identity before allowing a password reset (email link, SMS code, security questions, MFA)?",
+   "target_role": "product_owner"}
+ ]
+}

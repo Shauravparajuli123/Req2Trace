@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "resolution.schema.json",
+  "title": "Proposed resolution (resolutions.json item, guide D.7)",
+  "description": "approved_by was added from M1's proposed contract.",
+  "type": "object",
+  "required": ["resolution_id", "issue_id", "requirement_id", "resolution_type", "proposed_text", "rationale", "method", "status"],
+  "properties": {
+    "resolution_id": {"type": "string", "pattern": "^RES-\\d{4}$"},
+    "issue_id": {"type": "string", "pattern": "^ISS-\\d{4}$"},
+    "requirement_id": {"type": "string", "pattern": "^REQ-\\d{4}(\\.[a-z])?@v\\d+$"},
+    "resolution_type": {"enum": ["rephrase", "add_detail", "split", "merge", "remove_duplicate", "resolve_conflict", "add_measure", "ask_stakeholder"]},
+    "proposed_text": {"type": ["string", "null"]},
+    "rationale": {"type": "string", "minLength": 1},
+    "method": {"type": "string", "minLength": 1},
+    "status": {"enum": ["proposed", "accepted", "rejected", "needs_stakeholder"]},
+    "approved_by": {"type": ["string", "null"]},
+    "clarification_question_id": {"type": ["string", "null"]},
+    "confidence": {"type": ["number", "null"]}
+  },
+  "allOf": [
+    {"if": {"properties": {"resolution_type": {"const": "ask_stakeholder"}}},
+     "then": {"required": ["clarification_question_id"], "properties": {"clarification_question_id": {"type": "string"}}}}
+  ],
+  "additionalProperties": true
+}

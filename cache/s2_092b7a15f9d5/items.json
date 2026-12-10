@@ -1,0 +1,114 @@
+[
+ {
+  "req_id": "REQ-0001@v1",
+  "text": "The range of values of bulk density of the nucleus for design cases shall be p = .3 to 2.0 gcm-3, with a \u201cmost probable\u201d value in the range p = .6 - .8 gcm-3. The spacecraft shall support a delayed ignition of the launcher upper stage; in particular it shall run on internal power and withstand the thermal environment."
+ },
+ {
+  "req_id": "REQ-0002@v1",
+  "text": "The landing site will be specified by the SSP team. It also has the responsibility to ensure that the SSP has the proper attitude at landing."
+ },
+ {
+  "req_id": "REQ-0003@v1",
+  "text": "The spacecraft shall accommodate the standard radiation environment monitor (SREM) in accordance with AD-33. The spacecraft shall accommodate all instrument sensors not including the plasma package or SSP on a single side of the main body with their bore-sight perpendicular to the spacecraft side; this general direction will be called \u201cinstrument line of sight\u201d or \u201cpayload line of sight\u201d."
+ },
+ {
+  "req_id": "REQ-0004@v1",
+  "text": "The spacecraft shall accommodate all instrument sensors not including the plasma package or SSP on a single side of the main body with their bore-sight perpendicular to the spacecraft side; this general direction will be called \u201cinstrument line of sight\u201d or \u201cpayload line of sight\u201d. The spacecraft shall provide two deployable booms of approximately 1.5 m each to accommodate the plasma sensors in accordance with their directional requirements."
+ },
+ {
+  "req_id": "REQ-0005@v1",
+  "text": "In the event of a fault which is not immediately and autonomously recoverable, Spacecraft Failure Management functionality shall autonomously ensure that the spacecraft is placed in a safe sun pointing configuration and eventually in a commandable state. Where Spacecraft is not equipped to autonomously recover from a detected failure mode, it will transition to a pre-defined safe state, and await ground intervention."
+ },
+ {
+  "req_id": "REQ-0006@v1",
+  "text": "The Spacecraft DMS function shall encompass a Failure Management System. The implementation of the Spacecraft failure management system shall identify critical functions (such as failure detection, identification and recovery software), and distinguish them from routine functions (such as monitor and control, execution of time line etc."
+ },
+ {
+  "req_id": "REQ-0007@v1",
+  "text": "This will be on the basis of selecting a pre-defined set of commands in this case. The spacecraft shall autonomously control its re-orientation to achieve sun pointing and deployment of the solar arrays on separation from the launcher."
+ },
+ {
+  "req_id": "REQ-0008@v1",
+  "text": "This will be necessary to maximise the resilience of the system to multiple faults. All units shall be independent of their redundant alternatives."
+ },
+ {
+  "req_id": "REQ-0009@v1",
+  "text": "Procedures shall be able to issue ANY Telecommand AUTO-315 Procedures can be up-linked to an SSMM file and/or non-volatile RAM and/or working RAM regardless of whether they are currently being executed or not ."
+ },
+ {
+  "req_id": "REQ-0010@v1",
+  "text": "Procedures can be up-linked to an SSMM file and/or non-volatile RAM and/or working RAM regardless of whether they are currently being executed or not . This does not imply that the procedure is actually updated while it is executing, but rather that a copy of an executing procedure can be updated, without interrupting on-going actions."
+ },
+ {
+  "req_id": "REQ-0011@v1",
+  "text": "The Spacecraft DMS function shall monitor the health of spacecraft equipment (including payload) connected to the DMS buses. Intelligent devices within the spacecraft will maintain their own housekeeping telemetry, and will report their health on request to the CDMU."
+ },
+ {
+  "req_id": "REQ-0012@v1",
+  "text": "Materials shall not be flaking or dusting so that a high degree of cleanliness of the flight hardware can be achieved and be maintained. Materials and combinations of materials bonded to each other shall be resistant to the thermal cycling to which they will be exposed until the end of the Rosetta mission."
+ },
+ {
+  "req_id": "REQ-0013@v1",
+  "text": "A standard thermal cycling method is defined in PSS-01-704 but the contractor shall as necessary perform specific thermal cycling tests which are representative of the actual application (for qualification with at least a factor of 1.5 on the number of cycles expected until end of operational life). Materials shall be resistant to the radiation to which they will be exposed during their operational lifetime."
+ },
+ {
+  "req_id": "REQ-0014@v1",
+  "text": "Compatibility shall be demonstrated by test if insufficient data are available from standard references or previous applications. Materials shall be resistant to corrosion or they shall be suitably protected against corrosion (standard atmosphere/normal air to be assumed for general applications on the spacecraft for a period of 5 years [= estimated time between last surface treatment and launch])."
+ },
+ {
+  "req_id": "REQ-0015@v1",
+  "text": "The design of the spacecraft shall be constrained by the need for accessibility and the method to be employed for removal of units, placement of test aids, for equipment requiring adjustment or maintenance with the aim of minimising: MART-002 It shall be possible to access or remove equipment if they require maintenance control with minimum disturbance to and interference with spacecraft or payloads."
+ },
+ {
+  "req_id": "REQ-0016@v1",
+  "text": "All parts or sub-assembly having the same identification number shall be functionally and dimensionally interchangeable. The Spacecraft shall be designed to withstand all mechanical static and dynamic loads encountered during its entire lifetime, including: manufacturing, handling, transportation, testing, launch and in orbit operations."
+ },
+ {
+  "req_id": "REQ-0017@v1",
+  "text": "The mechanical static test environment shall verify the capability of the structure to withstand the Design Loads defined at chapter 4.3, Structural requirements. The Spacecraft shall be designed to withstand all the thermal environments encountered during its entire lifetime, including:"
+ },
+ {
+  "req_id": "REQ-0018@v1",
+  "text": "The in-orbit environment shall be derived from the applicable documents reference AD-12, NASA technical memorandum 8247 and reference AD-13, NASA Technical memorandum 4527. A model of the comet nucleus and of its environment shall be created by ESA (see chapter 3.1.4) The spacecraft design shall be compliant with the environmental requirements from this model."
+ },
+ {
+  "req_id": "REQ-0019@v1",
+  "text": "sun sensors, camera etc.) and they shall be inserted into the appropriate requirements specifications, i.e., platform specification cleanliness specification etc."
+ },
+ {
+  "req_id": "REQ-0020@v1",
+  "text": "and they shall be inserted into the appropriate requirements specifications, i.e., platform specification cleanliness specification etc. The spacecraft shall be designed to withstand the effects of the varying flux of high energy particles encountered in its mission."
+ },
+ {
+  "req_id": "REQ-0021@v1",
+  "text": "These effects can be separated at least into three classes: During its lifetime the spacecraft and its components will receive an integrated dose that can degrade their performance and possibly cause failures"
+ },
+ {
+  "req_id": "REQ-0022@v1",
+  "text": "During its lifetime the spacecraft and its components will receive an integrated dose that can degrade their performance and possibly cause failures Radiation impinging on a detector or its associated electronics will produce an increase of the background noise"
+ },
+ {
+  "req_id": "REQ-0023@v1",
+  "text": "Galvanic isolation shall be provided between primary and secondary power with the exception of the primary power grounding within the power subsystem. Signal, power and data lines with their respective returns shall be separated ."
+ },
+ {
+  "req_id": "REQ-0024@v1",
+  "text": "All the Design Loads applicable to the various parts, subassemblies or complete structure shall be substantiated by analyses of significant events of the complete life time. They shall be reassessed after each test at subassembly or system level."
+ },
+ {
+  "req_id": "REQ-0025@v1",
+  "text": "The stability analysis shall be budgetized according to section 4.3.3.3. Each potential cause of misalignment shall be compliant with its allocation."
+ },
+ {
+  "req_id": "REQ-0026@v1",
+  "text": "The S/C primary structure shall be qualified by test; other secondary structure or units may be qualified under the proto flight approach. All the standard potted inserts shall be proof-tested up to 110% of their allowable loads before delivery of the assembly."
+ },
+ {
+  "req_id": "REQ-0027@v1",
+  "text": "All the standard potted inserts shall be proof-tested up to 110% of their allowable loads before delivery of the assembly. The special inserts shall be qualified independently up to their relevant design loads."
+ },
+ {
+  "req_id": "REQ-0028@v1",
+  "text": "These parameters shall be called the Physical Parameters. The mechanism shall support an equipment or a P/L unit of the S/C and shall change its relative position with respect to the S/C in a predictable manner, and where applicable in accordance withthe Pointing requirements, section 4.1.3."
+ }
+]

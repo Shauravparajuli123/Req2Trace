@@ -1,0 +1,26 @@
+{
+ "schema_version": "1.0",
+ "run_id": "s1s2-2026-12-05",
+ "generated_by": "ingest+S2",
+ "created_at": "2026-12-05T17:40:49+00:00",
+ "items": [
+  {
+   "requirement_id": "REQ-0001",
+   "version": 1,
+   "source_id": "R1",
+   "source_document": "requirements.txt",
+   "text": "The system shall allow users to reset their password.",
+   "status": "superseded",
+   "created_at": null
+  },
+  {
+   "requirement_id": "REQ-0002",
+   "version": 1,
+   "source_id": "R2",
+   "source_document": "requirements.txt",
+   "text": "The system shall send the monthly report to the manager after it is approved.",
+   "status": "active",
+   "created_at": null
+  }
+ ]
+}

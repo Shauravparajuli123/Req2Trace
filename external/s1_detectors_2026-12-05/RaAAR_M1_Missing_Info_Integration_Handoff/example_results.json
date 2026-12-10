@@ -1,0 +1,70 @@
+[
+  {
+    "issue_id": "ISS-0001",
+    "requirement_id": "REQ-0001@v1",
+    "original_requirement_id": "R1",
+    "issue_type": "missing_information",
+    "rule_id": "PASSWORD_RESET_VERIFICATION",
+    "evidence": {
+      "quote": "reset their password",
+      "start": 32,
+      "end": 52,
+      "verified": true
+    },
+    "explanation": "The password-reset requirement does not specify an identity-verification mechanism. Confirm whether that detail must be included in this requirement or elsewhere.",
+    "clarification_question": "How should the system verify the user's identity before resetting a password (for example, a reset link or MFA)?",
+    "source": "m1_rule_based_detector",
+    "status": "needs_review"
+  },
+  {
+    "issue_id": "ISS-0002",
+    "requirement_id": "REQ-0003@v1",
+    "original_requirement_id": "R3",
+    "issue_type": "missing_information",
+    "rule_id": "NOTIFICATION_TRIGGER",
+    "evidence": {
+      "quote": "notify",
+      "start": 17,
+      "end": 23,
+      "verified": true
+    },
+    "explanation": "No triggering event is stated for the notification or alert.",
+    "clarification_question": "When should the system send this notification or alert?",
+    "source": "m1_rule_based_detector",
+    "status": "needs_review"
+  },
+  {
+    "issue_id": "ISS-0003",
+    "requirement_id": "REQ-0003@v1",
+    "original_requirement_id": "R3",
+    "issue_type": "missing_information",
+    "rule_id": "NOTIFICATION_CHANNEL",
+    "evidence": {
+      "quote": "notify",
+      "start": 17,
+      "end": 23,
+      "verified": true
+    },
+    "explanation": "The delivery channel is not stated. Confirm whether it is required here.",
+    "clarification_question": "Should the notification be delivered by email, SMS, in-app message, or another channel?",
+    "source": "m1_rule_based_detector",
+    "status": "needs_review"
+  },
+  {
+    "issue_id": "ISS-0004",
+    "requirement_id": "REQ-0005@v1",
+    "original_requirement_id": "R5",
+    "issue_type": "missing_information",
+    "rule_id": "REPORT_RECIPIENT",
+    "evidence": {
+      "quote": "send a monthly report",
+      "start": 17,
+      "end": 38,
+      "verified": true
+    },
+    "explanation": "A report is sent or delivered without an explicit recipient.",
+    "clarification_question": "Who should receive the report?",
+    "source": "m1_rule_based_detector",
+    "status": "needs_review"
+  }
+]

@@ -1,0 +1,46 @@
+{
+ "schema_version": "1.0",
+ "run_id": "final1",
+ "generated_by": "S3",
+ "created_at": "2026-12-10T17:20:22+00:00",
+ "items": [
+  {
+   "requirements_total": 2,
+   "requirements_covered": 2,
+   "uncovered_requirements": [],
+   "artifacts_total": 7,
+   "unsupported_artifacts": [],
+   "coverage": {
+    "req_to_use_case": 1.0,
+    "use_case_to_class": 0.5,
+    "class_to_code": 1.0
+   },
+   "consistency_checks": [
+    {
+     "check": "s3_top_code_matches_s4_chain",
+     "requirement_id": "REQ-0001@v2",
+     "passed": true,
+     "detail": "S3 top code CODE-src/java/User.java (1.0); S4 chain reaches ['CODE-src/java/User.java', 'CODE-src/model.py']"
+    },
+    {
+     "check": "s3_top_code_matches_s4_chain",
+     "requirement_id": "REQ-0002@v1",
+     "passed": true,
+     "detail": "S3 top code CODE-src/java/Manager.java (1.0); S4 chain reaches ['CODE-src/java/Manager.java', 'CODE-src/model.py']"
+    },
+    {
+     "check": "no_broken_references",
+     "passed": true,
+     "detail": null
+    }
+   ],
+   "extensions": {
+    "rules": "guide E.3 over valid links (additional; DoCIT has no coverage module)",
+    "inferred_links": 4,
+    "inferred_links_note": "M3 DoCIT adapter, live no-context TF-IDF over code files; candidates for human review, not validated",
+    "suggested_links_for_uncovered_requirements": {},
+    "suggested_links_for_unsupported_artifacts": {}
+   }
+  }
+ ]
+}

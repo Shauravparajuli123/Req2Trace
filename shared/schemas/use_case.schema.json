@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "use_case.schema.json",
+  "title": "Use case (use_cases.json item, guide D.11)",
+  "description": "derived_from lists the versioned requirement IDs the use case came from. It may be empty only for a hand-made artifact; such a use case is reported as unsupported.",
+  "type": "object",
+  "required": ["use_case_id", "name", "actors", "derived_from"],
+  "properties": {
+    "use_case_id": {"type": "string", "pattern": "^UC-\\d{2,4}$"},
+    "name": {"type": "string", "minLength": 1},
+    "actors": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "preconditions": {"type": "array", "items": {"type": "string"}},
+    "main_flow": {"type": "array", "items": {"type": "string"}},
+    "includes": {"type": "array", "items": {"type": "string", "pattern": "^UC-\\d{2,4}$"}},
+    "extends": {"type": "array", "items": {"type": "string", "pattern": "^UC-\\d{2,4}$"}},
+    "derived_from": {"type": "array", "items": {"type": "string", "pattern": "^REQ-\\d{4}(\\.[a-z])?@v\\d+$"}},
+    "diagram_ref": {"type": ["string", "null"]},
+    "extensions": {"type": "object"}
+  },
+  "additionalProperties": false
+}

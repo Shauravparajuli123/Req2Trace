@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "class_diagram.schema.json",
+  "title": "Class diagram (class_diagram.json item, guide D.12)",
+  "description": "One item = one diagram, exactly the D.12 object. class_id must be 'CLS-' + name (stable between runs, E.2). derived_from holds use-case IDs and/or versioned requirement IDs.",
+  "type": "object",
+  "required": ["classes", "relations"],
+  "properties": {
+    "classes": {"type": "array", "items": {
+      "type": "object",
+      "required": ["class_id", "name", "attributes", "methods", "derived_from"],
+      "properties": {
+        "class_id": {"type": "string", "pattern": "^CLS-[A-Za-z_][A-Za-z0-9_]*$"},
+        "name": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+        "attributes": {"type": "array", "items": {"type": "object", "required": ["name"],
+          "properties": {"name": {"type": "string"}, "type": {"type": ["string", "null"]}}}},
+        "methods": {"type": "array", "items": {"type": "object", "required": ["name"],
+          "properties": {"name": {"type": "string"}, "params": {"type": "array", "items": {"type": "string"}},
+                         "returns": {"type": ["string", "null"]}}}},
+        "derived_from": {"type": "array", "items": {"type": "string",
+          "pattern": "^(UC-\\d{2,4}|REQ-\\d{4}(\\.[a-z])?@v\\d+)$"}},
+        "extensions": {"type": "object"}
+      },
+      "additionalProperties": false}},
+    "relations": {"type": "array", "items": {
+      "type": "object", "required": ["from", "to", "type"],
+      "properties": {"from": {"type": "string", "pattern": "^CLS-"}, "to": {"type": "string", "pattern": "^CLS-"},
+                     "type": {"enum": ["association", "dependency", "inheritance", "aggregation", "composition", "realization"]}},
+      "additionalProperties": false}},
+    "diagram_ref": {"type": ["string", "null"]},
+    "extensions": {"type": "object"}
+  },
+  "additionalProperties": false
+}
